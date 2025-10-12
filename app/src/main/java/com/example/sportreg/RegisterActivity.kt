@@ -29,11 +29,9 @@ class RegisterActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Простая проверка на уникальность логина
             val created = AccountStorage.addAccount(this, login, email, password)
             if (created) {
                 Toast.makeText(this, "Аккаунт создан. Теперь войдите.", Toast.LENGTH_SHORT).show()
-                // Вернуться на экран входа (или автоматически открыть LoginActivity)
                 val intent = Intent(this, LoginActivity::class.java)
                 startActivity(intent)
                 finish()

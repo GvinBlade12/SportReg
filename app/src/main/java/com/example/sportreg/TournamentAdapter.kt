@@ -7,9 +7,6 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
-
-
-// Адаптер для списка турниров
 class TournamentAdapter(
     private val tournaments: List<Tournament>,
     private val onAddToCartClick: (Tournament) -> Unit

@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
@@ -18,26 +19,28 @@ class MainActivity : AppCompatActivity() {
         val btnClear = findViewById<Button>(R.id.btnClear)
 
         btnLogin.setOnClickListener {
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, LoginActivity::class.java))
         }
 
         btnRegister.setOnClickListener {
-            val intent = Intent(this, RegisterActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, RegisterActivity::class.java))
         }
 
         btnClear.setOnClickListener {
-            // Диалог подтверждения
             AlertDialog.Builder(this)
-                .setTitle("Удалить все аккаунты")
-                .setMessage("Вы уверены, что хотите удалить все аккаунты? Действие необратимо.")
+                .setTitle("Удалить все данные")
+                .setMessage("Вы уверены, что хотите удалить все аккаунты и покупки? Действие необратимо.")
                 .setPositiveButton("Удалить") { _, _ ->
+                    // Удаляем всё
                     AccountStorage.clearAll(this)
-                    Toast.makeText(this, "Все аккаунты удалены", Toast.LENGTH_SHORT).show()
+                    CartStorage.clear(this)
+                    ProfileStorage.clearPurchased(this)
+
+                    Toast.makeText(this, "Все данные успешно удалены", Toast.LENGTH_SHORT).show()
                 }
                 .setNegativeButton("Отмена", null)
                 .show()
         }
+
     }
 }

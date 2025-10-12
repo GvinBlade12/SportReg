@@ -14,7 +14,6 @@ class MainMenuActivity : AppCompatActivity() {
 
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigationView)
 
-        // Показываем первую вкладку при старте
         openFragment(TournamentsFragment())
 
         bottomNav.setOnItemSelectedListener { menuItem: MenuItem ->
@@ -27,7 +26,6 @@ class MainMenuActivity : AppCompatActivity() {
         }
     }
 
-    // Функция для замены фрагментов
     private fun openFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragmentContainer, fragment)

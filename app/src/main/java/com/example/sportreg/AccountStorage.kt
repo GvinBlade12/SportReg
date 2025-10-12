@@ -11,13 +11,11 @@ object AccountStorage {
     private fun prefs(ctx: Context): SharedPreferences =
         ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
-    // Возвращает JSONObject всех аккаунтов (ключ — логин, значение — JSONObject { "email":..., "password":... })
     private fun getAll(ctx: Context): JSONObject {
         val jsonStr = prefs(ctx).getString(ACCOUNTS_KEY, null)
         return if (jsonStr.isNullOrBlank()) JSONObject() else JSONObject(jsonStr)
     }
 
-    // Проверить учётные данные
     fun validateCredentials(ctx: Context, login: String, password: String): Boolean {
         val all = getAll(ctx)
         if (!all.has(login)) return false
@@ -26,7 +24,6 @@ object AccountStorage {
         return storedPassword == password
     }
 
-    // Добавить новый аккаунт. Возвращает true если успешно, false если логин уже существует
     fun addAccount(ctx: Context, login: String, email: String, password: String): Boolean {
         val all = getAll(ctx)
         if (all.has(login)) return false
@@ -39,12 +36,10 @@ object AccountStorage {
         return true
     }
 
-    // Удалить все аккаунты
     fun clearAll(ctx: Context) {
         prefs(ctx).edit().remove(ACCOUNTS_KEY).apply()
     }
 
-    // Для отладки/списка — возвращает массив логинов
     fun listLogins(ctx: Context): List<String> {
         val all = getAll(ctx)
         val keys = mutableListOf<String>()

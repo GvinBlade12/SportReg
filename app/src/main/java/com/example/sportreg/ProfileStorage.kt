@@ -12,7 +12,6 @@ object ProfileStorage {
     fun addPurchasedItems(ctx: Context, items: List<Tournament>) {
         if (items.isEmpty()) return
 
-        val ctx = App.context // нужно, чтобы получить Context (см. ниже)
         val prefs = ctx.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         val existing = JSONArray(prefs.getString(KEY_PURCHASED, "[]"))
 
@@ -38,6 +37,4 @@ object ProfileStorage {
         val prefs = ctx.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         prefs.edit().remove(KEY_PURCHASED).apply()
     }
-
-
 }
