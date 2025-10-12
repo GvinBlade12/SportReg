@@ -1,0 +1,33 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/cart_item_background"
+    android:layout_margin="8dp">
+
+    <TextView
+        android:id="@+id/tvPurchasedSport"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Футбол"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:id="@+id/tvPurchasedDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="12.10.2025"/>
+
+    <TextView
+        android:id="@+id/tvPurchasedParticipants"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Россия vs Франция"/>
+
+    <TextView
+        android:id="@+id/tvPurchasedPrice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Цена: 2500 ₽"/>
+</LinearLayout>
